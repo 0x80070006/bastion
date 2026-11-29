@@ -137,8 +137,11 @@ remplacé est marqué *Remplacé par ADR-xxxx*.
 * **Contexte** : le workspace interdit `unsafe_code` ; `libsodium-sys` imposerait une enveloppe
   `unsafe` et une chaîne C sous Windows.
 * **Décision** : côté Rust, `ed25519-dalek` (vérification stricte), `x25519-dalek`,
-  `chacha20poly1305`, `blake2`, `argon2`, `crypto_box` (sealed box) — byte-compatibles avec
-  libsodium. Android garde libsodium (lazysodium).
+  `chacha20poly1305`, `blake2`, `argon2`, `crypto_secretbox` (XSalsa20-Poly1305) — byte-compatibles
+  avec libsodium. La boîte scellée (`crypto_box_seal`) est assemblée dans `bastion-crypto::sealed`
+  à partir de ces briques (X25519 → HSalsa20 → XSalsa20-Poly1305, nonce BLAKE2b-192), depuis que
+  `crypto_box` 0.9 bloquait `curve25519-dalek` en 4.x (RUSTSEC-2026-0620). Android garde libsodium
+  (lazysodium).
 * **Conséquences** : l'équivalence est prouvée par `protocol/testvectors/v1.txt`, généré par Rust et
   recalculé par Kotlin/libsodium (y compris une boîte scellée ouverte de part et d'autre).
 

@@ -10,36 +10,22 @@ use std::path::PathBuf;
 
 use bastion_proto::v1::{Command, MessageBody, Ring, command, message_body};
 use prost::Message;
-use rand_core::{CryptoRng, RngCore};
 
 use crate::envelope::{self, Header};
 use crate::identity::{ExchangeKeypair, SigningKeypair};
 use crate::session::{Party, directional_key};
-use crate::{hash, pairing, request_auth, transcript::Transcript};
+use crate::{hash, pairing, request_auth, sealed, transcript::Transcript};
 
-/// Deterministic RNG for the sealed-box vector (never used outside tests).
-struct FixedRng(u8);
-
-impl RngCore for FixedRng {
-    fn next_u32(&mut self) -> u32 {
-        u32::from(self.0)
+/// Deterministic ephemeral secret for the sealed-box vector (never used outside tests).
+/// Same byte sequence as the fixed RNG that produced the committed vector.
+fn fixed_ephemeral(mut state: u8) -> [u8; 32] {
+    let mut out = [0u8; 32];
+    for byte in &mut out {
+        *byte = state;
+        state = state.wrapping_mul(31).wrapping_add(7);
     }
-    fn next_u64(&mut self) -> u64 {
-        u64::from(self.0)
-    }
-    fn fill_bytes(&mut self, dest: &mut [u8]) {
-        for byte in dest {
-            *byte = self.0;
-            self.0 = self.0.wrapping_mul(31).wrapping_add(7);
-        }
-    }
-    fn try_fill_bytes(&mut self, dest: &mut [u8]) -> Result<(), rand_core::Error> {
-        self.fill_bytes(dest);
-        Ok(())
-    }
+    out
 }
-
-impl CryptoRng for FixedRng {}
 
 fn seed(label: &str) -> [u8; 32] {
     hash::blake2b_256(label.as_bytes())
@@ -156,8 +142,7 @@ fn generate() -> String {
             .as_bytes(),
     );
 
-    let sealed = crypto_box::PublicKey::from(pc.exchange)
-        .seal(&mut FixedRng(5), b"pairing hello")
+    let sealed = sealed::seal_with_ephemeral(&pc.exchange, &fixed_ephemeral(5), b"pairing hello")
         .unwrap_or_default();
     put("sealed_plaintext", b"pairing hello");
     put("sealed_to_pc", &sealed);
