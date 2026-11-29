@@ -3,16 +3,7 @@
     <string name="unpaired_title">Non appairé</string>
     <string name="unpaired_hint">Appairez ce téléphone avec votre PC pour pouvoir le localiser, le faire sonner ou le verrouiller à distance.</string>
     <string name="unpaired_action">Appairer</string>
-    <string name="status_protected">Protégé</string>
-    <string name="status_degraded">Protection affaiblie</string>
-    <string name="status_waiting">En attente du PC</string>
-    <string name="status_controller">Contrôlé par « %1$s »</string>
-    <string name="status_last_contact">Dernier contact avec le relay : %1$s</string>
-    <string name="status_never_contacted">Pas encore de contact avec le relay</string>
     <string name="status_lost_mode">Mode Perdu actif</string>
-    <string name="health_title">Santé de la protection</string>
-    <string name="health_ok">OK</string>
-    <string name="health_fix">Corriger</string>
     <string name="health_screen_lock">Verrouillage de l\'écran</string>
     <string name="health_screen_lock_problem">Aucun code : n\'importe qui peut utiliser le téléphone</string>
     <string name="health_notifications">Notifications</string>
@@ -34,7 +25,7 @@
     <string name="hero_protected">Vous êtes protégé</string>
     <string name="hero_incomplete">Protection incomplète</string>
     <string name="hero_offline">Relais injoignable</string>
-    <string name="hero_detail">%1$d/%2$d contrôles actifs</string>
+    <string name="hero_detail">Contrôles actifs : %1$d/%2$d</string>
     <string name="hero_fix">Corriger</string>
     <string name="hero_check">Vérifier</string>
     <string name="circuit_title">Circuit</string>
@@ -45,7 +36,11 @@
     <string name="circuit_pc">PC</string>
     <string name="circuit_location">GPS</string>
     <string name="circuit_control">CTRL</string>
-    <string name="circuit_description">%1$d éléments sur %2$d connectés</string>
+    <plurals name="circuit_description">
+        <item quantity="one">%1$d élément sur %2$d connecté</item>
+        <item quantity="many">%1$d éléments sur %2$d connectés</item>
+        <item quantity="other">%1$d éléments sur %2$d connectés</item>
+    </plurals>
     <string name="perm_title">Permissions requises</string>
     <string name="perm_optional_title">Capacités optionnelles</string>
     <string name="perm_state_on">Actif</string>

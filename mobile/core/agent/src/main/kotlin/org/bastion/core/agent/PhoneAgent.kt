@@ -586,7 +586,7 @@ public class PhoneAgent(private val sodium: Sodium) {
         private fun contact(card: org.bastion.protocol.v1.ContactCard): ContactCard? =
             ContactCard.create(card.message, card.phone, card.email).getOrNull()
 
-        @Suppress("CyclomaticComplexMethod")
+        @Suppress("CyclomaticComplexMethod", "LongMethod")
         internal fun decode(id: ByteArray, command: Command): AgentCommand? = when (command.kindCase) {
             Command.KindCase.RING -> AgentCommand.Ring(
                 id,

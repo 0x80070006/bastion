@@ -6,10 +6,12 @@ import android.app.KeyguardManager
 import android.app.admin.DevicePolicyManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.WindowManager
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
@@ -74,7 +76,11 @@ class MainActivity : FragmentActivity() {
         // Hide content from screenshots and the recents thumbnail (THREAT_MODEL.md T-13).
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setRecentsScreenshotEnabled(false)
-        enableEdgeToEdge()
+        // The UI is dark-only: keep light system-bar icons even when the system theme is light.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+        )
         cameraGranted = granted(Manifest.permission.CAMERA)
         pendingLink = pairingLink(intent)
         setContent { BastionTheme { Root() } }

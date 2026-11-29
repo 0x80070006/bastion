@@ -27,7 +27,9 @@ class SmsController(private val context: Context, private val contacts: Contacts
     @Suppress("ReturnCount")
     fun send(to: String, body: String): String? {
         if (!canSend()) return "sms_permission_denied"
-        if (!to.matches(DIALABLE) || to.length > MAX_NUMBER || body.isBlank() || body.length > MAX_BODY) {
+        val validNumber = to.matches(DIALABLE) && to.length <= MAX_NUMBER
+        val validBody = body.isNotBlank() && body.length <= MAX_BODY
+        if (!validNumber || !validBody) {
             return "bad_number"
         }
         val manager = context.getSystemService(SmsManager::class.java) ?: return "unsupported"
@@ -94,7 +96,7 @@ class SmsController(private val context: Context, private val contacts: Contacts
                             address,
                             cursor.getString(1).orEmpty(),
                             cursor.getLong(2),
-                            outgoing = cursor.getInt(3) != Telephony.Sms.MESSAGE_TYPE_INBOX,
+                            outgoing = cursor.getInt(COLUMN_TYPE) != Telephony.Sms.MESSAGE_TYPE_INBOX,
                         ),
                     )
                 }
@@ -114,6 +116,9 @@ class SmsController(private val context: Context, private val contacts: Contacts
         const val MAX_BODY = 1000
         const val MAX_SCAN = 6000
         const val KEY_DIGITS = 9
+
+        /** Index of `Telephony.Sms.TYPE` in the inbox projection. */
+        const val COLUMN_TYPE = 3
         val DIALABLE = Regex("[0-9+*#]+")
     }
 }

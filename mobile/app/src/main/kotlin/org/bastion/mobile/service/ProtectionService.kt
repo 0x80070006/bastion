@@ -1,3 +1,8 @@
+// The relay loop and command runner catch every exception on purpose (cancellation is rethrown):
+// one bad message must never stop the protection service. Splitting this service is tracked
+// separately; its size is accepted for now.
+@file:Suppress("TooGenericExceptionCaught", "LargeClass", "LongMethod")
+
 package org.bastion.mobile.service
 
 import android.app.NotificationManager
@@ -22,9 +27,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel

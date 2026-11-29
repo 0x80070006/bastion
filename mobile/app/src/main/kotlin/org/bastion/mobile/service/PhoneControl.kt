@@ -25,9 +25,8 @@ import org.bastion.protocol.v1.ContactsPage
  * provider, and the controller keeps the result in memory only.
  */
 class ContactsReader(private val context: Context) {
-    fun hasPermission(): Boolean =
-        ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
-            PackageManager.PERMISSION_GRANTED
+    fun hasPermission(): Boolean = ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CONTACTS) ==
+        PackageManager.PERMISSION_GRANTED
 
     /** One page of contacts matching [query], sorted by name, or null without the permission. */
     fun page(query: String, offset: Int, limit: Int): ContactsPage? {
@@ -111,6 +110,7 @@ class CallController(
 ) {
     private val telecom = context.getSystemService<TelecomManager>()
     private val telephony = context.getSystemService<TelephonyManager>()
+
     // Call-state callbacks read the address book: keep that off the app's main thread.
     private val callbackExecutor = Executors.newSingleThreadExecutor()
     private var legacyListener: PhoneStateListener? = null

@@ -6,11 +6,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
@@ -54,7 +54,12 @@ class MainViewModel @Inject constructor(
         }
     }
 
-    val home: StateFlow<HomeState> = combine(repository.state, repository.relayOk, refresh, ticker) { state, relayOk, _, _ ->
+    val home: StateFlow<HomeState> = combine(repository.state, repository.relayOk, refresh, ticker) {
+            state,
+            relayOk,
+            _,
+            _,
+        ->
         when {
             !agent.isPaired(state) -> HomeState.Unpaired
 

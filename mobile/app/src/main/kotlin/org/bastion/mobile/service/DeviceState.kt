@@ -96,10 +96,9 @@ class DeviceState(private val context: Context) {
         CapabilityItem(CapabilityId.ACCESSIBILITY, isRemoteControlEnabled()),
     )
 
-    private fun activeCapabilities() =
-        context.getSystemService<ConnectivityManager>()?.let { cm ->
-            cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }
-        }
+    private fun activeCapabilities() = context.getSystemService<ConnectivityManager>()?.let { cm ->
+        cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }
+    }
 
     /** Circuit elements that are really up: validated network, VPN, relay, controller and services. */
     fun connections(relayOk: Boolean?, controllerRecent: Boolean): Set<CircuitId> = buildSet {

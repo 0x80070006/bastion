@@ -1,3 +1,5 @@
+@file:Suppress("MatchingDeclarationName", "LongMethod")
+
 package org.bastion.feature.protection
 
 import androidx.annotation.StringRes
@@ -19,6 +21,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -84,7 +87,7 @@ fun ConnectionCircuit(active: Set<CircuitId>, modifier: Modifier = Modifier) {
     val style = BastionTheme.typography.mono.copy(fontSize = 9.sp)
     val labels = CircuitId.entries.associateWith { stringResource(it.label) }
     val upCount = active.size
-    val description = stringResource(R.string.circuit_description, upCount, CircuitId.entries.size)
+    val description = pluralStringResource(R.plurals.circuit_description, upCount, upCount, CircuitId.entries.size)
     val flow = rememberInfiniteTransition(label = "circuit")
     val phase by flow.animateFloat(
         initialValue = 0f,
@@ -124,7 +127,11 @@ fun ConnectionCircuit(active: Set<CircuitId>, modifier: Modifier = Modifier) {
                     ),
                 )
             } else {
-                drawPath(path, colors.inactive.copy(alpha = LABEL_ALPHA), style = Stroke(width = BorderTokens.Width.toPx()))
+                drawPath(
+                    path,
+                    colors.inactive.copy(alpha = LABEL_ALPHA),
+                    style = Stroke(width = BorderTokens.Width.toPx()),
+                )
             }
         }
 
@@ -132,7 +139,7 @@ fun ConnectionCircuit(active: Set<CircuitId>, modifier: Modifier = Modifier) {
             val up = node.id in active
             val center = Offset(node.x * w, node.y * h)
             val topLeft = Offset(center.x - nodeW / 2f, center.y - nodeH / 2f)
-            val corner = CornerRadius(RadiusTokens.Md.toPx())
+            val corner = CornerRadius(RadiusTokens.Sm.toPx())
             drawRoundRect(colors.background, topLeft, Size(nodeW, nodeH), corner)
             drawRoundRect(
                 if (up) colors.accent else colors.borderActive,
@@ -141,7 +148,14 @@ fun ConnectionCircuit(active: Set<CircuitId>, modifier: Modifier = Modifier) {
                 corner,
                 style = Stroke(BorderTokens.Width.toPx()),
             )
-            drawCircle(if (up) colors.success else colors.inactive, 2.5.dp.toPx(), Offset(topLeft.x + 6.dp.toPx(), topLeft.y + 6.dp.toPx()))
+            drawCircle(
+                if (up) colors.success else colors.inactive,
+                2.5.dp.toPx(),
+                Offset(
+                    topLeft.x + 6.dp.toPx(),
+                    topLeft.y + 6.dp.toPx(),
+                ),
+            )
             val text = labels.getValue(node.id)
             val layout = measurer.measure(
                 text,
