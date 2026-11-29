@@ -14,7 +14,7 @@
   <a href="https://github.com/0x80070006/bastion/releases"><img alt="version" src="https://img.shields.io/github/v/release/0x80070006/bastion?include_prereleases&style=flat-square&label=version&color=F5B23D&labelColor=1B2130"></a>
   <img alt="Android 10+ · Windows" src="https://img.shields.io/badge/Android%2010%2B%20%C2%B7%20Windows-1B2130?style=flat-square">
   <img alt="licence GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-1B2130?style=flat-square">
-  <a href="https://github.com/0x80070006/bastion/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0x80070006/bastion/ci.yml?style=flat-square&label=CI&labelColor=1B2130"></a>
+  <a href="https://github.com/0x80070006/bastion/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0x80070006/bastion/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1B2130"></a>
 </p>
 
 <p align="center">
