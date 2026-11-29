@@ -295,8 +295,7 @@
   }
 
   .conversations button.selected {
-    background: var(--color-surface-raised);
-    box-shadow: inset 2px 0 0 var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
   }
 
   .who {

@@ -9,8 +9,8 @@ import androidx.compose.ui.unit.sp
 import org.bastion.core.designsystem.tokens.TypeScaleTokens
 import org.bastion.core.designsystem.tokens.TypeToken
 
-// Milestone 1 uses system families as fallback; Inter Tight and JetBrains Mono are bundled
-// as res/font in milestone 4 (ADR-0014). Never fetched at runtime.
+// Handle charter: the system sans keeps the APK light (Inter and Space Grotesk are desktop-only);
+// titles get the display weight below. Fonts are never fetched at runtime (ADR-0014).
 private val Sans = FontFamily.SansSerif
 private val Mono = FontFamily.Monospace
 
@@ -25,7 +25,7 @@ private fun TypeToken.toStyle(family: FontFamily = Sans) = TextStyle(
 /** Five-step type scale (docs: section 10) plus a monospace style for technical data. */
 @Immutable
 data class BastionTypography(
-    val display: TextStyle = TypeScaleTokens.Display.toStyle(),
+    val display: TextStyle = TypeScaleTokens.Display.toStyle().copy(fontWeight = FontWeight.Bold),
     val title: TextStyle = TypeScaleTokens.Title.toStyle(),
     val body: TextStyle = TypeScaleTokens.Body.toStyle(),
     val label: TextStyle = TypeScaleTokens.Label.toStyle(),

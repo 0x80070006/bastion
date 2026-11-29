@@ -3,7 +3,7 @@
     <style>
       .wm { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #e6eaed; font-weight: 700; letter-spacing: 10px; }
       .tag { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; fill: #9aa6b0; letter-spacing: 2px; }
-      .acc { fill: #3ddc97; }
+      .acc { fill: #F5B23D; }
     </style>
   </defs>
   <rect width="1200" height="300" fill="#0b0e11"/>

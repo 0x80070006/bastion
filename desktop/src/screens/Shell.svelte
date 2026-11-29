@@ -132,7 +132,7 @@
 
 <div class="shell">
   <nav aria-label={PRODUCT_NAME}>
-    <span class="wordmark"><Emblem size={34} label={PRODUCT_NAME} /></span>
+    <span class="wordmark"><Emblem size={36} tile label={PRODUCT_NAME} /></span>
     <ul>
       {#each nav as item, i (item.id)}
         <li>
@@ -215,14 +215,12 @@
     min-height: 38px;
     padding: 0 var(--space-sm);
     border: none;
-    border-left: 2px solid transparent;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--color-text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--type-caption-size);
+    font-family: var(--font-sans);
+    font-size: var(--type-label-size);
     font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
     cursor: pointer;
     transition: color var(--motion-fast) var(--motion-easing);
   }
@@ -233,8 +231,8 @@
 
   nav li button[aria-current="page"] {
     color: var(--color-text-primary);
-    background: var(--color-surface-raised);
-    border-left-color: var(--color-accent);
+    font-weight: 600;
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface));
   }
 
   .bottom {
@@ -269,11 +267,9 @@
     border-radius: var(--radius-sm);
     background: transparent;
     color: var(--color-text-secondary);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--type-caption-size);
-    letter-spacing: 0.04em;
     white-space: nowrap;
-    text-transform: uppercase;
     cursor: pointer;
   }
 

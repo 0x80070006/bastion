@@ -18,17 +18,19 @@
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
-    font-family: var(--font-mono);
+    padding: 2px 10px 2px 8px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--color-inactive) 16%, var(--color-surface));
+    font-family: var(--font-sans);
     font-size: var(--type-caption-size);
     line-height: var(--type-caption-line-height);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: 500;
     color: var(--color-text-secondary);
   }
 
   .led {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--color-inactive);
   }
@@ -46,14 +48,17 @@
   }
 
   .ok {
-    color: var(--color-success);
+    color: var(--color-text-primary);
+    background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface));
   }
 
   .warn {
-    color: var(--color-warning);
+    color: var(--color-text-primary);
+    background: color-mix(in srgb, var(--color-warning) 14%, var(--color-surface));
   }
 
   .crit {
-    color: var(--color-danger);
+    color: var(--color-text-primary);
+    background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface));
   }
 </style>

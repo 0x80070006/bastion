@@ -7,20 +7,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 object ColorTokens {
-    val Background = Color(0xFF0B0E11)
-    val Surface = Color(0xFF10151A)
-    val SurfaceRaised = Color(0xFF161C22)
-    val Border = Color(0xFF1F272E)
-    val BorderActive = Color(0xFF2D3842)
-    val TextPrimary = Color(0xFFE6EAED)
-    val TextSecondary = Color(0xFF9AA6B0)
-    val TextTertiary = Color(0xFF7B8792)
-    val Accent = Color(0xFF3DDC97)
-    val OnAccent = Color(0xFF04130C)
-    val Danger = Color(0xFFF0524F)
-    val Success = Color(0xFF3DDC97)
-    val Warning = Color(0xFFE5A00D)
-    val Inactive = Color(0xFF6B7782)
+    val Background = Color(0xFF0B0E14)
+    val Surface = Color(0xFF121620)
+    val SurfaceRaised = Color(0xFF1B2130)
+    val Border = Color(0xFF2A3243)
+    val BorderActive = Color(0xFF3A4458)
+    val TextPrimary = Color(0xFFE6E9EF)
+    val TextSecondary = Color(0xFFA0A8B8)
+    val TextTertiary = Color(0xFF7D879B)
+    val Accent = Color(0xFFF5B23D)
+    val OnAccent = Color(0xFF0B0E14)
+    val Danger = Color(0xFFF87171)
+    val Success = Color(0xFF4ADE80)
+    val Warning = Color(0xFFFB923C)
+    val Inactive = Color(0xFF5B6478)
 }
 
 object SpacingTokens {
@@ -34,9 +34,10 @@ object SpacingTokens {
 }
 
 object RadiusTokens {
-    val Sm = 2.dp
-    val Md = 3.dp
-    val Lg = 4.dp
+    val Sm = 8.dp
+    val Md = 12.dp
+    val Lg = 20.dp
+    val Xl = 28.dp
 }
 
 object BorderTokens {
@@ -65,6 +66,7 @@ object SizeTokens {
 }
 
 object FontTokens {
-    const val SANS = "IBM Plex Sans"
+    const val SANS = "Inter"
+    const val DISPLAY = "Space Grotesk"
     const val MONO = "JetBrains Mono"
 }

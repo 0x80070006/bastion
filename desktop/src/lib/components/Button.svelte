@@ -32,11 +32,9 @@
     border: var(--border-width) solid var(--color-border-active);
     background: var(--color-surface-raised);
     color: var(--color-text-primary);
-    font-family: var(--font-mono);
-    font-size: var(--type-caption-size);
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: var(--type-label-size);
+    font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
     transition:
@@ -55,7 +53,8 @@
   }
 
   .primary:hover:not(:disabled) {
-    border-color: var(--color-text-primary);
+    border-color: var(--color-accent);
+    filter: brightness(1.07);
   }
 
   .danger {

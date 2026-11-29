@@ -5,6 +5,10 @@
   import type { LocationPoint } from "../api";
   import { tileUrlTemplate } from "../format";
 
+  /** Leaflet needs literal colours: read them from the theme tokens. */
+  const tone = (name: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
   interface Zone {
     latitude: number;
     longitude: number;
@@ -49,9 +53,9 @@
     for (const zone of zones) {
       L.circle([zone.latitude, zone.longitude], {
         radius: zone.radiusM,
-        color: "#5fa37a",
+        color: tone("--color-success"),
         weight: 1,
-        fillColor: "#5fa37a",
+        fillColor: tone("--color-success"),
         fillOpacity: 0.1,
       })
         .bindTooltip(zone.name || "")
@@ -67,20 +71,22 @@
     if (!last) return;
     const track = points.slice(-200).map((p) => L.latLng(p.latitude, p.longitude));
     if (track.length > 1) {
-      L.polyline(track, { color: "#9a9aa3", weight: 2, opacity: 0.6 }).addTo(layer);
+      L.polyline(track, { color: tone("--color-text-tertiary"), weight: 2, opacity: 0.6 }).addTo(
+        layer,
+      );
     }
     const here = L.latLng(last.latitude, last.longitude);
     L.circle(here, {
       radius: Math.max(last.accuracyM, 5),
-      color: "#3ddc97",
+      color: tone("--color-accent"),
       weight: 1,
       fillOpacity: 0.12,
     }).addTo(layer);
     L.circleMarker(here, {
       radius: 7,
-      color: "#0a0a0b",
+      color: tone("--color-background"),
       weight: 2,
-      fillColor: "#3ddc97",
+      fillColor: tone("--color-accent"),
       fillOpacity: 1,
     })
       .bindTooltip(label)

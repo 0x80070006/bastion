@@ -65,10 +65,9 @@
     border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--color-text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--type-caption-size);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-size: var(--type-label-size);
+    font-weight: 500;
     cursor: pointer;
     margin-bottom: -1px;
   }
@@ -80,6 +79,5 @@
   button[aria-selected="true"] {
     color: var(--color-text-primary);
     border-bottom-color: var(--color-accent);
-    background: var(--color-surface);
   }
 </style>

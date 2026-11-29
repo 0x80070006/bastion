@@ -112,6 +112,7 @@ function kotlin(t) {
   lines.push("");
   lines.push("object FontTokens {");
   lines.push(`    const val SANS = "${t.font.sans}"`);
+  lines.push(`    const val DISPLAY = "${t.font.display}"`);
   lines.push(`    const val MONO = "${t.font.mono}"`);
   lines.push("}");
   return lines.join("\n") + "\n";
@@ -124,6 +125,7 @@ function css(t) {
   for (const [k, v] of Object.entries(t.radius)) out.push(`  --radius-${k}: ${v}px;`);
   out.push(`  --border-width: ${t.border.width}px;`);
   out.push(`  --font-sans: "${t.font.sans}", system-ui, sans-serif;`);
+  out.push(`  --font-display: "${t.font.display}", "${t.font.sans}", system-ui, sans-serif;`);
   out.push(`  --font-mono: "${t.font.mono}", ui-monospace, monospace;`);
   for (const [k, s] of Object.entries(t.typeScale)) {
     out.push(`  --type-${k}-size: ${s.size}px;`);

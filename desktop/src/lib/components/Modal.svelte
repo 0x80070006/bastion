@@ -35,8 +35,9 @@
     max-height: calc(100vh - 48px);
     overflow: auto;
     padding: var(--space-lg);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     border: var(--border-width) solid var(--color-border-active);
+    box-shadow: var(--shadow-float);
     background: var(--color-surface);
     color: var(--color-text-primary);
   }
@@ -51,6 +52,10 @@
 
   h2 {
     margin: 0 0 var(--space-md);
+    font-family: var(--font-display);
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
     font-size: var(--type-title-size);
     line-height: var(--type-title-line-height);
     font-weight: var(--type-title-weight);

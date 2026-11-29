@@ -76,7 +76,7 @@ fun BastionTheme(content: @Composable () -> Unit) {
         small = RoundedCornerShape(RadiusTokens.Sm),
         medium = RoundedCornerShape(RadiusTokens.Md),
         large = RoundedCornerShape(RadiusTokens.Lg),
-        extraLarge = RoundedCornerShape(RadiusTokens.Lg),
+        extraLarge = RoundedCornerShape(RadiusTokens.Xl),
     )
     CompositionLocalProvider(
         LocalBastionColors provides colors,

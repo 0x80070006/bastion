@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
-@import "@fontsource/ibm-plex-sans/400.css";
-@import "@fontsource/ibm-plex-sans/500.css";
-@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/space-grotesk/600.css";
+@import "@fontsource/space-grotesk/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "./tokens.css";
 
@@ -12,17 +14,16 @@
 }
 
 /*
- * Desktop "tactical operations console" theme. It lives here, not in the shared tokens, so the
- * phone UI is untouched. Near-black tinted ground, three close surface levels split by 1px
- * borders (no shadows), ONE accent (phosphor green) for the primary action and the active state,
- * semantic colours reserved for status. Spacing stays on the 4/8 px grid of tokens.css.
+ * Handle theme (shared with every 0x80070006 app). Cool ink ground, three surface levels split by
+ * 1px borders, ONE accent (Bastion amber) for the primary action and the active state, semantic
+ * colours reserved for status. No gradients, no glows; a single shadow for floating layers.
  */
 :root {
   /* Colours, radii and fonts come from the shared tokens (design/tokens.json). */
   /* Density: comfortable by default, `data-density="compact"` tightens controls and rows. */
   --control-h: 36px;
   --row-pad: 12px;
-  --grid-size: 32px;
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
 }
 
 :root[data-density="compact"] {
@@ -44,15 +45,11 @@ body {
   font-size: var(--type-body-size);
   line-height: var(--type-body-line-height);
   -webkit-font-smoothing: antialiased;
+  accent-color: var(--color-accent);
 }
 
 #app {
   height: 100%;
-  /* Fine background grid: orientation only, kept barely above the ground colour. */
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 2.5%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 2.5%) 1px, transparent 1px);
-  background-size: var(--grid-size) var(--grid-size);
 }
 
 :focus-visible {
@@ -65,17 +62,20 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Section labels: small spaced capitals in the data font. */
-h1,
+/* Titles in the display face; section labels as small spaced capitals in the data font. */
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 h2,
 h3 {
   font-family: var(--font-mono);
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-}
-
-h1 {
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
 }
 
 /* Hairline rule under each section label. */
@@ -89,7 +89,7 @@ h2 {
   color: var(--color-on-accent);
 }
 
-/* Thin, flush scrollbars — no rounded chrome. */
+/* Thin scrollbars. */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-active) transparent;
@@ -103,6 +103,7 @@ h2 {
 ::-webkit-scrollbar-thumb {
   background: var(--color-border-active);
   border: 3px solid var(--color-background);
+  border-radius: 99px;
 }
 
 ::-webkit-scrollbar-track {

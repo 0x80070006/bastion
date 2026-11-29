@@ -29,7 +29,7 @@ fun SecondaryButton(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.defaultMinSize(minHeight = SizeTokens.TouchTargetMin),
-        shape = MaterialTheme.shapes.medium,
+        shape = MaterialTheme.shapes.small,
         colors = ButtonDefaults.outlinedButtonColors(
             contentColor = content,
             disabledContentColor = colors.textDisabled,
