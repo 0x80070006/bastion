@@ -91,6 +91,7 @@ export interface SettingsView {
   advertisedHost: string | null;
   relayPin: string;
   controllerFingerprint: string;
+  launchAtLogin: boolean;
 }
 
 export type RelaySetup =
@@ -321,6 +322,7 @@ export const api = {
     onlineMap: boolean;
     advertisedHost: string | null;
   }) => invoke<null>("update_settings", { update }),
+  setLaunchAtLogin: (enabled: boolean) => invoke<null>("set_launch_at_login", { enabled }),
 };
 
 export type BackendEvent = "changed" | "attention" | "locked";

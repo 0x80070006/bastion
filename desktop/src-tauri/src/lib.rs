@@ -4,6 +4,7 @@
 //! All cryptography, key storage and relay communication live here; the webview only
 //! receives already-verified data through typed commands (ADR-0005).
 
+pub mod background;
 pub mod commands;
 pub mod core;
 pub mod engine;
@@ -16,7 +17,7 @@ pub mod vault;
 use std::sync::Arc;
 use std::time::Duration;
 
-use tauri::menu::{Menu, MenuItem};
+use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter as _, Manager, UserAttentionType, WindowEvent};
 
@@ -33,8 +34,36 @@ fn show_main(app: &AppHandle) {
     }
 }
 
+/// Menu entry showing the background status (disabled, text only).
+struct TrayStatus(MenuItem<tauri::Wry>);
+
+/// Refreshes the notification-area tooltip and status line from the core state.
+fn refresh_tray(app: &AppHandle) {
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        let Some(core) = app
+            .try_state::<Arc<AppCore>>()
+            .map(|c| Arc::clone(c.inner()))
+        else {
+            return;
+        };
+        let unlocked = core.is_unlocked().await;
+        let online = core.connection() == crate::core::Connection::Online;
+        let line = background::status_line(core.embedded_port(), unlocked, online);
+        if let Some(status) = app.try_state::<TrayStatus>() {
+            let _ = status.0.set_text(&line);
+        }
+        if let Some(tray) = app.tray_by_id("main") {
+            let _ = tray.set_tooltip(Some(format!("{PRODUCT_NAME} : {line}")));
+        }
+    });
+}
+
 fn emitter(app: AppHandle) -> crate::core::Emitter {
     Arc::new(move |event| {
+        if matches!(event, UiEvent::Changed | UiEvent::Locked) {
+            refresh_tray(&app);
+        }
         let name = match event {
             UiEvent::Changed => "bastion://changed",
             UiEvent::Attention => "bastion://attention",
@@ -44,6 +73,11 @@ fn emitter(app: AppHandle) -> crate::core::Emitter {
         if event == UiEvent::Attention
             && let Some(window) = app.get_webview_window("main")
         {
+            // In background mode the window is hidden: bring it back so a pairing request or a
+            // phone alert is never missed.
+            if !window.is_visible().unwrap_or(true) {
+                let _ = window.show();
+            }
             let _ = window.request_user_attention(Some(UserAttentionType::Critical));
         }
     })
@@ -112,10 +146,13 @@ fn phone_sink(app: AppHandle) -> crate::core::PhoneSink {
 }
 
 fn build_tray(app: &tauri::App) -> tauri::Result<()> {
+    let status = MenuItem::with_id(app, "status", PRODUCT_NAME, false, None::<&str>)?;
+    let separator = PredefinedMenuItem::separator(app)?;
     let open = MenuItem::with_id(app, "open", "Ouvrir / Open", true, None::<&str>)?;
     let lock = MenuItem::with_id(app, "lock", "Verrouiller / Lock", true, None::<&str>)?;
     let quit = MenuItem::with_id(app, "quit", "Quitter / Quit", true, None::<&str>)?;
-    let menu = Menu::with_items(app, &[&open, &lock, &quit])?;
+    let menu = Menu::with_items(app, &[&status, &separator, &open, &lock, &quit])?;
+    app.manage(TrayStatus(status));
     let mut tray = TrayIconBuilder::with_id("main")
         .tooltip(PRODUCT_NAME)
         .menu(&menu)
@@ -184,6 +221,12 @@ pub fn run() {
                 }
             });
             build_tray(app)?;
+            refresh_tray(app.handle());
+            // Started by the login entry: stay in the notification area, the relay keeps
+            // listening for the phones. Otherwise open the window as usual.
+            if !background::launched_in_background() {
+                show_main(app.handle());
+            }
             Ok(())
         })
         .on_window_event(|window, event| {
@@ -238,6 +281,7 @@ pub fn run() {
             commands::forget_device,
             commands::settings,
             commands::update_settings,
+            commands::set_launch_at_login,
         ])
         .run(tauri::generate_context!())
         .expect("failed to start the Tauri runtime");

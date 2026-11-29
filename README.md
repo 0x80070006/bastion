@@ -53,7 +53,7 @@ Le relay ne voit que des blobs chiffrés : ni Google Play Services, ni Firebase,
 | **Caméra, micro, interphone** | Flux chiffrés en direct, interphone deux voies. Indicateur système toujours visible. |
 | **Contrôle à distance** | Recopie de l'écran, toucher, balayage, texte et navigation depuis le PC. |
 
-Et aussi : photo anti-intrusion après plusieurs échecs de déverrouillage, géorepérage avec
+Et aussi : service en arrière-plan qui garde la liaison avec le téléphone, photo anti-intrusion après plusieurs échecs de déverrouillage, géorepérage avec
 alertes d'entrée et de sortie, détection de changement de SIM, balises envoyées avant extinction
 ou batterie faible, rotation automatique des clés, contacts, appels et SMS depuis le PC.
 
@@ -71,6 +71,10 @@ Les binaires sont sur la [page des releases](https://github.com/0x80070006/basti
 Au premier lancement, choisissez un **mot de passe maître** (12 caractères minimum,
 irrécupérable) et le relay intégré ou un relay distant. Autorisez Bastion sur les réseaux
 privés si Windows le demande.
+
+Bastion démarre ensuite avec Windows, caché dans la zone de notification : le relay reste
+joignable par le téléphone même fenêtre fermée ou après un redémarrage. L'infobulle de l'icône
+indique l'état de la liaison. Désactivable dans *Réglages › Démarrer avec Windows, en arrière-plan*.
 
 ### Téléphone (Android 10+ / GrapheneOS)
 

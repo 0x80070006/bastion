@@ -583,9 +583,13 @@ impl AppCore {
 
     async fn poll_loop(self: Arc<Self>, client: RelayClient, generation: u64) {
         let mut backoff = 1u64;
+        // The first fetch returns at once so the UI shows "online" right after unlock instead of
+        // waiting for a full long-poll; later fetches wait for new mail.
+        let mut wait = 0;
         while self.generation.load(Ordering::SeqCst) == generation {
-            match client.fetch(POLL_WAIT_SECONDS).await {
+            match client.fetch(wait).await {
                 Ok(batch) => {
+                    wait = POLL_WAIT_SECONDS;
                     backoff = 1;
                     self.set_connection(Connection::Online);
                     if !batch.items.is_empty() {

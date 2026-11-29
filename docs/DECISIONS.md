@@ -230,3 +230,29 @@ remplacé est marqué *Remplacé par ADR-xxxx*.
   « toujours visible » (indicateur d'accessibilité affiché en continu, ADR-0023), sans WebRTC ni
   tunnel séparé (ADR-0019). Côté PC, panneau interactif dédié (clic = toucher, glisser = balayage).
 
+
+## ADR-0027 — Charte Handle
+
+* **Contexte** : toutes les applications de l'auteur partagent désormais une charte commune
+  (« Handle ») : neutres encre bleutés, une teinte d'accent par application, Inter / Space Grotesk /
+  JetBrains Mono, rayons 8-12-20-28 px.
+* **Décision** : la palette « console tactique » (vert phosphore) est remplacée. Accent Bastion
+  **ambre `#F5B23D`** (texte encre `#0B0E14` posé dessus), états succès `#4ADE80`, danger `#F87171`
+  et attention **orange `#FB923C`** pour ne pas se confondre avec l'accent. Logo : l'emblème en encre
+  sur une tuile ambre arrondie. Desktop : Inter (texte) et Space Grotesk (titres) via `@fontsource`.
+  Android : polices système (APK plus léger), titres en gras ; aucune police n'est chargée en ligne.
+* **Conséquences** : ADR-0014 est remplacée pour le choix des familles. Les contrastes AA restent
+  vérifiés par `tools/gen-tokens.mjs`.
+
+## ADR-0028 — Mode arrière-plan du desktop
+
+* **Contexte** : le relay intégré n'écoute que tant que le processus desktop tourne. Après un
+  redémarrage du PC, tant que l'utilisateur n'avait pas rouvert Bastion, le téléphone ne pouvait
+  plus joindre le relay.
+* **Décision** : à la fin de la configuration, Bastion s'inscrit au démarrage de la session (clé
+  `HKCU…Run` sous Windows, `~/.config/autostart` sous Linux) avec l'argument `--background` :
+  il démarre caché dans la zone de notification, relay actif. L'infobulle et la première ligne du
+  menu indiquent l'état (relay, verrouillé ou non, liaison). Une demande d'appairage ou une alerte
+  rouvre la fenêtre. Réglage désactivable, sans élévation de privilèges.
+* **Conséquences** : le modèle de sécurité est inchangé : coffre verrouillé, aucune clé en mémoire,
+  les enveloppes chiffrées attendent sur le relay jusqu'au déverrouillage.

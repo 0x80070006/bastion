@@ -25,7 +25,9 @@ simulée dans l'app.
 * Au premier lancement, Windows demande d'autoriser Bastion sur le réseau : acceptez pour les
   **réseaux privés** uniquement.
 * Fermer la fenêtre laisse Bastion dans la zone de notification ; quitter l'application coupe le
-  relay intégré.
+  relay intégré. Par défaut, Bastion démarre aussi avec la session Windows, caché dans la zone de
+  notification, pour que le relay reste joignable après un redémarrage (réglage « Démarrer avec
+  Windows, en arrière-plan », ADR-0028).
 * Coffre verrouillé (verrouillage automatique) : le PC ne lit plus les messages ; ils l'attendent
   sur le relay jusqu'au déverrouillage.
 

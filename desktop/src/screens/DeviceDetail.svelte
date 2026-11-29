@@ -52,6 +52,13 @@
     return text as MessageKey;
   }
 
+  /** Human label of a health feature id sent by the phone; unknown ids are shown as sent. */
+  function featureLabel(feature: string): string {
+    const id = key(`health.feature.${feature}`);
+    const label = t(id);
+    return label === id ? feature : label;
+  }
+
   async function send(request: CommandRequest) {
     busy = true;
     try {
@@ -152,7 +159,9 @@
                 {last.latitude.toFixed(5)}, {last.longitude.toFixed(5)}
                 · {t("device.accuracy", { meters: Math.round(last.accuracyM) })}
                 · {dateTime(locale, last.fixTimeMs)}
-                · {t("device.positions", { count: detail.locations.length })}
+                · {t(detail.locations.length === 1 ? "device.positions.one" : "device.positions", {
+                  count: detail.locations.length,
+                })}
               </p>
             {:else}
               <p class="coords">{t("device.noLocation")}</p>
@@ -239,7 +248,7 @@
               <ul class="health">
                 {#each status.health as h (h.feature)}
                   <li class={h.state}>
-                    <span class="mono">{h.feature}</span>
+                    <span>{featureLabel(h.feature)}</span>
                     <span>{t(key(`health.${h.state}`))}{h.reason ? ` · ${h.reason}` : ""}</span>
                   </li>
                 {/each}

@@ -63,7 +63,13 @@ pub fn suggested_host() -> Option<String> {
 /// First-run setup.
 #[tauri::command]
 pub async fn setup(core: Core<'_>, password: String, relay: RelaySetup) -> AppResult<()> {
-    core.setup(password, relay).await
+    core.setup(password, relay).await?;
+    // Background mode on by default: the relay must stay reachable after a reboot. The owner can
+    // turn it off in the settings; a failure here must not undo a finished setup.
+    if let Err(error) = crate::background::set_launch_at_login(true) {
+        tracing::warn!(?error, "could not register the login entry");
+    }
+    Ok(())
 }
 
 /// Unlocks the vault.
@@ -970,6 +976,7 @@ pub struct SettingsView {
     advertised_host: Option<String>,
     relay_pin: String,
     controller_fingerprint: String,
+    launch_at_login: bool,
 }
 
 /// Current settings.
@@ -991,9 +998,19 @@ pub async fn settings(core: Core<'_>) -> AppResult<SettingsView> {
             advertised_host: advertised,
             relay_pin: announced.map(|(_, p)| hex::encode(p)).unwrap_or_default(),
             controller_fingerprint: s.keys().fingerprint(),
+            launch_at_login: crate::background::launch_at_login(),
         }
     })
     .await
+}
+
+/// Starts Bastion with the user session (hidden in the notification area) or stops doing so.
+#[tauri::command]
+pub async fn set_launch_at_login(core: Core<'_>, enabled: bool) -> AppResult<()> {
+    if !core.is_unlocked().await {
+        return Err(AppError::Locked);
+    }
+    crate::background::set_launch_at_login(enabled)
 }
 
 /// Settings update.

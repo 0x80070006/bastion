@@ -14,6 +14,7 @@
   let view: SettingsView | undefined = $state();
   let autoLock = $state("15");
   let onlineMap = $state(true);
+  let launchAtLogin = $state(true);
   let host = $state("");
   let message = $state("");
   let isError = $state(false);
@@ -22,6 +23,7 @@
     view = await api.settings();
     autoLock = String(view.autoLockMinutes);
     onlineMap = view.onlineMap;
+    launchAtLogin = view.launchAtLogin;
     host = view.advertisedHost ?? "";
   });
 
@@ -33,6 +35,7 @@
         onlineMap,
         advertisedHost: host.trim() || null,
       });
+      if (launchAtLogin !== view?.launchAtLogin) await api.setLaunchAtLogin(launchAtLogin);
       message = t("settings.saved");
       isError = false;
       view = await api.settings();
@@ -60,6 +63,13 @@
         <span>
           {t("settings.onlineMap")}
           <small>{t("settings.onlineMapHint")}</small>
+        </span>
+      </label>
+      <label class="check">
+        <input type="checkbox" bind:checked={launchAtLogin} />
+        <span>
+          {t("settings.launchAtLogin")}
+          <small>{t("settings.launchAtLoginHint")}</small>
         </span>
       </label>
       {#if view.relayMode === "embedded"}
